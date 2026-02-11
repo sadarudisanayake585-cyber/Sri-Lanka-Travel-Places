@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Stock - Download Video & MP3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-dark': '#0f172a',
+                        'brand-fb': '#1877F2',
+                        'brand-yt': '#FF0000',
+                        'brand-ig': '#C13584',
+                        'brand-tt': '#000000', // TikTok uses generic black/white combo, will use gradient
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-sans antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <svg class="w-8 h-8 text-pink-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="text-2xl font-bold tracking-tight text-white">Social Media <span class="text-pink-500">Stock</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-white hover:text-pink-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="youtube.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">YouTube</a>
+                        <a href="facebook.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Facebook</a>
+                        <a href="instagram.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Instagram</a>
+                        <a href="tiktok.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">TikTok</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-brand-dark border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="youtube.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">YouTube</a>
+                <a href="facebook.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Facebook</a>
+                <a href="instagram.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Instagram</a>
+                <a href="tiktok.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">TikTok</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+         <div class="absolute top-0 left-1/2 w-full -translate-x-1/2 -translate-y-1/2">
+            <div class="w-[800px] h-[800px] bg-purple-600/20 rounded-full blur-3xl opacity-30 animate-pulse"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-8 animate-[fadeInUp_0.6s_ease-out_forwards]">
+                Download Any Video <br>
+                <span class="text-gradient">Fast & Free</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-12 animate-[fadeInUp_0.8s_ease-out_forwards]">
+                The ultimate tool to download high-quality videos and MP3s from YouTube, Facebook, Instagram, and TikTok instantly.
+            </p>
+            
+            <!-- Main Search/Input Area -->
+            <div class="max-w-3xl mx-auto bg-gray-800/50 backdrop-blur-md p-2 rounded-full border border-gray-700 shadow-2xl animate-[fadeInUp_1s_ease-out_forwards] flex flex-col md:flex-row gap-2">
+                <div class="flex-grow relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                    </div>
+                    <input type="text" id="urlInput" class="block w-full pl-11 pr-4 py-4 bg-transparent border-none text-white placeholder-gray-500 focus:ring-0 sm:text-lg rounded-full" placeholder="Paste video link here...">
+                </div>
+                <button onclick="handleDownload()" class="flex-shrink-0 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:text-lg">
+                    Download Now
+                </button>
+            </div>
+            <div id="result-container" class="hidden mt-8 max-w-2xl mx-auto bg-gray-800 rounded-xl p-6 border border-gray-700 animate-fade-in-up">
+                <div class="flex items-center gap-4">
+                     <div class="w-24 h-24 bg-gray-700 rounded-lg animate-pulse flex items-center justify-center text-gray-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="text-left flex-grow">
+                        <h3 class="text-lg font-semibold text-white">Detecting Video...</h3>
+                        <p class="text-sm text-gray-400">Please wait while we process your link.</p>
+                        <div class="mt-2 h-2 bg-gray-700 rounded-full overflow-hidden">
+                             <div class="h-full bg-pink-500 animate-pulse w-2/3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supported Platforms Grid -->
+            <div class="mt-20 grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-4">
+                <a href="youtube.html" class="col-span-1 flex flex-col items-center justify-center p-8 bg-gray-800/40 rounded-2xl border border-gray-700 hover:bg-gray-800 transition shadow-lg card-hover group">
+                    <div class="bg-red-500/10 p-4 rounded-full mb-4 group-hover:bg-red-500/20 transition">
+                        <svg class="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-white">YouTube</h3>
+                </a>
+                <a href="facebook.html" class="col-span-1 flex flex-col items-center justify-center p-8 bg-gray-800/40 rounded-2xl border border-gray-700 hover:bg-gray-800 transition shadow-lg card-hover group">
+                    <div class="bg-blue-600/10 p-4 rounded-full mb-4 group-hover:bg-blue-600/20 transition">
+                        <svg class="w-10 h-10 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-white">Facebook</h3>
+                </a>
+                <a href="instagram.html" class="col-span-1 flex flex-col items-center justify-center p-8 bg-gray-800/40 rounded-2xl border border-gray-700 hover:bg-gray-800 transition shadow-lg card-hover group">
+                    <div class="bg-pink-500/10 p-4 rounded-full mb-4 group-hover:bg-pink-500/20 transition">
+                        <svg class="w-10 h-10 text-pink-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-white">Instagram</h3>
+                </a>
+                <a href="tiktok.html" class="col-span-1 flex flex-col items-center justify-center p-8 bg-gray-800/40 rounded-2xl border border-gray-700 hover:bg-gray-800 transition shadow-lg card-hover group">
+                    <div class="bg-white/10 p-4 rounded-full mb-4 group-hover:bg-white/20 transition">
+                         <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.35-1.17 1.09-1.25 1.84-.02.24-.03.5-.02.73.19.89 1.13 1.58 2.05 1.71.95.12 1.91-.01 2.7-.56 1.03-.66 1.64-1.79 1.65-2.99.04-3.69.01-7.39.01-11.08z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-white">TikTok</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-gray-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16">How It Works</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">1</div>
+                    <h3 class="text-xl font-bold mb-4">Copy the URL</h3>
+                    <p class="text-gray-400">Find the video you want to download and copy the link from the share menu.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">2</div>
+                    <h3 class="text-xl font-bold mb-4">Paste the Link</h3>
+                    <p class="text-gray-400">Paste the URL into our search bar and click the 'Download' button.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold mx-auto mb-6">3</div>
+                    <h3 class="text-xl font-bold mb-4">Save Video</h3>
+                    <p class="text-gray-400">Choose your preferred quality (HD, MP3, MP4) and save it to your device.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="text-xl font-bold text-white">Social Media <span class="text-pink-500">Stock</span></span>
+                    </a>
+                    <p class="text-gray-400 max-w-sm">The best free online video downloader. Download videos from YouTube, Facebook, Instagram, and TikTok in high quality.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="youtube.html" class="hover:text-pink-500 transition">YouTube Downloader</a></li>
+                        <li><a href="facebook.html" class="hover:text-pink-500 transition">Facebook Downloader</a></li>
+                        <li><a href="instagram.html" class="hover:text-pink-500 transition">Instagram Downloader</a></li>
+                        <li><a href="tiktok.html" class="hover:text-pink-500 transition">TikTok Downloader</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-pink-500 transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-pink-500 transition">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 Social Media Stock. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
